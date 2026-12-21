@@ -1,0 +1,12 @@
+name: ServerSelector
+version: 1.0.0
+main: ChernegaSergiy\ServerSelector\Main
+api: 5.0.0
+author: ChernegaSergiy
+description: "Provides a hotbar server selector item and form for transferring between WaterdogPE servers."
+softdepend: [XAuth]
+
+permissions:
+  serverselector.command.servers:
+    description: "Allow player to open the server selector form"
+    default: true
