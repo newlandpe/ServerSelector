@@ -1,5 +1,7 @@
 # ServerSelector
 
+[![Build](https://github.com/newlandpe/ServerSelector/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/newlandpe/ServerSelector/actions/workflows/build.yml)
+
 A PocketMine-MP lobby plugin that gives players a hotbar selector item and an interactive form menu for transferring between WaterdogPE servers, with optional XAuth v2 integration.
 
 ## Features
