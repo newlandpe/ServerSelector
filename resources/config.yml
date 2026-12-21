@@ -1,0 +1,29 @@
+# ServerSelector Configuration
+
+item:
+  id: "compass"
+  slot: 4
+  name: "§r§b§lВибір сервера"
+  lore:
+    - "§r§7Натисніть, щоб обрати сервер"
+  lock-inventory: true
+
+form:
+  title: "§lВибір сервера"
+  content: "§7Оберіть сервер, на який бажаєте перейти:"
+
+messages:
+  transferring: "§aПерехід на сервер §f{server}§a..."
+  command-only-in-game: "§cЦю команду можна використовувати лише в грі."
+
+servers:
+  - name: "Виживання"
+    subtitle: "§7Основний сервер виживання"
+    address: "survival-1"
+    port: 19132
+    image: "textures/items/diamond_sword"
+  - name: "Лобі"
+    subtitle: "§7Головне лобі"
+    address: "lobby-1"
+    port: 19132
+    image: "textures/items/compass_item"
