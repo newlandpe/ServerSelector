@@ -14,7 +14,7 @@ A PocketMine-MP lobby plugin that gives players a hotbar selector item and an in
 
 ## Dependencies
 
-- **Optional:** [XAuth](https://github.com/xauth-ecosystem/xauth-pmmp) (delays selector item delivery until player authentication completes).
+- **Optional:** [XAuth](https://github.com/newlandpe/xauth-pmmp) (delays selector item delivery until player authentication completes).
 - **Proxy:** [WaterdogPE](https://github.com/WaterdogPE/WaterdogPE) (required when using named backend server targets such as `survival-1` and `lobby-1`).
 
 ## Installation
