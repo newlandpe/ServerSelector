@@ -17,9 +17,9 @@
 
 declare(strict_types=1);
 
-namespace ChernegaSergiy\ServerSelector;
+namespace Newlandpe\ServerSelector;
 
-use ChernegaSergiy\XAuth\Domain\Event\PlayerAuthenticateEvent;
+use Newlandpe\XAuth\Domain\Event\PlayerAuthenticateEvent;
 use pocketmine\event\Listener;
 
 final class XAuthListener implements Listener {

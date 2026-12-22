@@ -17,7 +17,7 @@
 
 declare(strict_types=1);
 
-namespace ChernegaSergiy\ServerSelector;
+namespace Newlandpe\ServerSelector;
 
 use pocketmine\form\Form;
 use pocketmine\player\Player;

@@ -17,10 +17,10 @@
 
 declare(strict_types=1);
 
-namespace ChernegaSergiy\ServerSelector;
+namespace Newlandpe\ServerSelector;
 
-use ChernegaSergiy\XAuth\Domain\Event\PlayerAuthenticateEvent;
-use ChernegaSergiy\XAuth\Main as XAuthMain;
+use Newlandpe\XAuth\Domain\Event\PlayerAuthenticateEvent;
+use Newlandpe\XAuth\Main as XAuthMain;
 use pocketmine\item\Item;
 use pocketmine\item\StringToItemParser;
 use pocketmine\item\VanillaItems;

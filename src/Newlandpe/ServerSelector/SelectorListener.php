@@ -17,7 +17,7 @@
 
 declare(strict_types=1);
 
-namespace ChernegaSergiy\ServerSelector;
+namespace Newlandpe\ServerSelector;
 
 use pocketmine\event\inventory\InventoryTransactionEvent;
 use pocketmine\event\Listener;
