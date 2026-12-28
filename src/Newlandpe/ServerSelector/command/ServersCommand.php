@@ -35,8 +35,10 @@ use pocketmine\plugin\PluginOwned;
 
 final class ServersCommand extends Command implements PluginOwned {
 
+    private const PERMISSION_OTHERS = 'serverselector.command.servers.others';
+
     public function __construct(private readonly Main $plugin) {
-        parent::__construct('servers', 'Open the server selector menu or transfer to a server', '/servers [id|address]', ['server']);
+        parent::__construct('servers', 'Open the server selector menu or transfer to a server', '/servers [id|address] [player]', ['server']);
         $this->setPermission('serverselector.command.servers');
     }
 
@@ -44,15 +46,43 @@ final class ServersCommand extends Command implements PluginOwned {
         if (!$this->testPermission($sender)) {
             return true;
         }
-        if (!$sender instanceof Player) {
-            $sender->sendMessage($this->plugin->getMessage('command-only-in-game', '§cЦю команду можна використовувати лише в грі.'));
-            return true;
-        }
         if (!isset($args[0])) {
+            if (!$sender instanceof Player) {
+                $sender->sendMessage($this->plugin->getMessage('command-only-in-game', '§cЦю команду можна використовувати лише в грі.'));
+                return true;
+            }
             $this->plugin->openSelectorForm($sender);
             return true;
         }
         $query = $args[0];
+        if (isset($args[1])) {
+            if (!$sender->hasPermission(self::PERMISSION_OTHERS)) {
+                $sender->sendMessage($this->plugin->getMessage('no-permission-others', '§cУ вас немає дозволу переносити інших гравців.'));
+                return true;
+            }
+            $server = $this->plugin->getServers()->find($query);
+            if ($server === null) {
+                $template = $this->plugin->getMessage('server-not-found', '§cСервер §f{server}§c не знайдено.');
+                $sender->sendMessage(str_replace('{server}', $query, $template));
+                return true;
+            }
+            $playerName = trim(implode(' ', array_slice($args, 1)));
+            $target = $this->plugin->getServer()->getPlayerExact($playerName);
+            if ($target === null) {
+                $template = $this->plugin->getMessage('player-not-found', '§cГравця §f{player}§c не знайдено.');
+                $sender->sendMessage(str_replace('{player}', $playerName, $template));
+                return true;
+            }
+            if ($this->plugin->transferToServer($target, $server) && $sender !== $target) {
+                $template = $this->plugin->getMessage('transferred-other', '§aГравця §f{player}§a перенесено на сервер §f{server}§a.');
+                $sender->sendMessage(str_replace(['{player}', '{server}'], [$target->getName(), $server->name], $template));
+            }
+            return true;
+        }
+        if (!$sender instanceof Player) {
+            $sender->sendMessage($this->plugin->getMessage('command-only-in-game', '§cЦю команду можна використовувати лише в грі.'));
+            return true;
+        }
         $server = $this->plugin->getServers()->find($query);
         if ($server === null) {
             $template = $this->plugin->getMessage('server-not-found', '§cСервер §f{server}§c не знайдено.');

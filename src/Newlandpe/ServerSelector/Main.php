@@ -80,13 +80,14 @@ final class Main extends PluginBase {
         return $this->isAuthenticated($player);
     }
 
-    public function transferToServer(Player $player, Server $server): void {
+    public function transferToServer(Player $player, Server $server): bool {
         if (!$player->isOnline() || !$this->isAuthenticated($player)) {
-            return;
+            return false;
         }
         $template = $this->getMessage('transferring', '§aПерехід на сервер §f{server}§a...');
         $player->sendMessage(str_replace('{server}', $server->name, $template));
         $player->transfer($server->address, $server->port);
+        return true;
     }
 
     public function isInventoryLocked(): bool {
