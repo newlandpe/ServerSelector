@@ -11,3 +11,6 @@ permissions:
   serverselector.command.servers:
     description: "Allow player to open the server selector form"
     default: true
+  serverselector.command.servers.others:
+    description: "Allow transferring other players to a server"
+    default: op
