@@ -1,11 +1,13 @@
+prefix: "&8[&6ServerSelector&8]&r "
+
 messages:
   command_description: "Open the server selector menu or transfer to a server"
-  command_only_in_game: "&cThis command can only be used in-game."
-  transferring: "&aTransferring to &e%server%&a..."
-  server_not_found: "&cServer &e%server% &cnot found."
-  player_not_found: "&cPlayer &e%player% &cnot found."
-  no_permission_others: "&cYou do not have permission to transfer other players."
-  transferred_other: "&aTransferred &e%player% &ato &e%server%&a."
+  command_only_in_game: "%prefix%&cThis command can only be used in-game."
+  transferring: "%prefix%&aTransferring to &e%server%&a..."
+  server_not_found: "%prefix%&cServer &e%server% &cnot found."
+  player_not_found: "%prefix%&cPlayer &e%player% &cnot found."
+  no_permission_others: "%prefix%&cYou do not have permission to transfer other players."
+  transferred_other: "%prefix%&aTransferred &e%player% &ato &e%server%&a."
 
 item:
   name: "&r&b&lServer Selector"

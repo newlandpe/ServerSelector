@@ -1,11 +1,13 @@
+prefix: "&8[&6ServerSelector&8]&r "
+
 messages:
   command_description: "Відкрити меню вибору сервера або перейти на сервер"
-  command_only_in_game: "&cЦю команду можна використовувати лише в грі."
-  transferring: "&aПерехід на сервер &e%server%&a..."
-  server_not_found: "&cСервер &e%server% &cне знайдено."
-  player_not_found: "&cГравця &e%player% &cне знайдено."
-  no_permission_others: "&cУ вас немає дозволу переносити інших гравців."
-  transferred_other: "&aГравця &e%player% &aперенесено на сервер &e%server%&a."
+  command_only_in_game: "%prefix%&cЦю команду можна використовувати лише в грі."
+  transferring: "%prefix%&aПерехід на сервер &e%server%&a..."
+  server_not_found: "%prefix%&cСервер &e%server% &cне знайдено."
+  player_not_found: "%prefix%&cГравця &e%player% &cне знайдено."
+  no_permission_others: "%prefix%&cУ вас немає дозволу переносити інших гравців."
+  transferred_other: "%prefix%&aГравця &e%player% &aперенесено на сервер &e%server%&a."
 
 item:
   name: "&r&b&lВибір сервера"
