@@ -1,34 +1,21 @@
 # ServerSelector Configuration
 
+# Fallback locale used when a player's client locale is unavailable.
+language: en_US
+
 item:
   id: "compass"
   slot: 4
-  name: "§r§b§lВибір сервера"
-  lore:
-    - "§r§7Натисніть, щоб обрати сервер"
   lock-inventory: true
 
-form:
-  title: "§lВибір сервера"
-  content: "§7Оберіть сервер, на який бажаєте перейти:"
-
-messages:
-  transferring: "§aПерехід на сервер §f{server}§a..."
-  command-only-in-game: "§cЦю команду можна використовувати лише в грі."
-  server-not-found: "§cСервер §f{server}§c не знайдено."
-  player-not-found: "§cГравця §f{player}§c не знайдено."
-  no-permission-others: "§cУ вас немає дозволу переносити інших гравців."
-  transferred-other: "§aГравця §f{player}§a перенесено на сервер §f{server}§a."
-
-# Optional "id" field can be set on each server for use with /servers <id|address>
+# Server entries for the selector form and /servers <id|address>.
+# name and subtitle are optional; otherwise taken from languages/*.yml (servers.<id|address>).
 servers:
-  - name: "Виживання"
-    subtitle: "§7Основний сервер виживання"
+  - id: "survival-1"
     address: "survival-1"
     port: 19132
     image: "textures/items/diamond_sword"
-  - name: "Лобі"
-    subtitle: "§7Головне лобі"
+  - id: "lobby-1"
     address: "lobby-1"
     port: 19132
     image: "textures/items/compass_item"
