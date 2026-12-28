@@ -63,9 +63,9 @@ servers:
 
 | Command | Aliases | Permission | Default | Description |
 | --- | --- | --- | --- | --- |
-| `/servers` | `/server` | `serverselector.command.servers` | `true` | Open the server selector form |
-| `/servers <id\|address>` | `/server <id\|address>` | `serverselector.command.servers` | `true` | Transfer directly to a configured server by `id` or `address` |
-| `/servers <id\|address> <player>` | `/server <id\|address> <player>` | `serverselector.command.servers.others` | `op` | Transfer another player to a configured server (works from console) |
+| `/servers` | `/server` | `serverselector.command.servers` | `true` | Open the server selector form. |
+| `/servers <id\|address>` | `/server <id\|address>` | `serverselector.command.servers` | `true` | Transfer directly to a configured server by `id` or `address`. |
+| `/servers <id\|address> <player>` | `/server <id\|address> <player>` | `serverselector.command.servers.others` | `op` | Transfer another player to a configured server (works from console). |
 
 ## Migration
 
