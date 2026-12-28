@@ -20,6 +20,8 @@ A PocketMine-MP lobby plugin that gives players a hotbar selector item and an in
 
 ## Installation
 
+Install ServerSelector on your PocketMine-MP server by following these steps:
+
 1. Download the latest `ServerSelector.phar` from the [Build](https://github.com/newlandpe/ServerSelector/actions/workflows/build.yml) workflow artifacts or [Releases](https://github.com/newlandpe/ServerSelector/releases).
 2. Place `ServerSelector.phar` into the `plugins/` folder of your PocketMine-MP server.
 3. Configure `plugin_data/ServerSelector/config.yml` with your server list and item preferences.
