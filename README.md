@@ -69,6 +69,7 @@ servers:
 
 ## Migration
 
+- [From 1.1.0](docs/migration/from-1.1.0.md)
 - [From 1.0.1](docs/migration/from-1.0.1.md)
 
 ## Contributing
