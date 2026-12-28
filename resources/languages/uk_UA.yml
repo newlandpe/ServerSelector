@@ -1,24 +1,24 @@
 messages:
   command_description: "Відкрити меню вибору сервера або перейти на сервер"
-  command_only_in_game: "§cЦю команду можна використовувати лише в грі."
-  transferring: "§aПерехід на сервер §f%server%§a..."
-  server_not_found: "§cСервер §f%server%§c не знайдено."
-  player_not_found: "§cГравця §f%player%§c не знайдено."
-  no_permission_others: "§cУ вас немає дозволу переносити інших гравців."
-  transferred_other: "§aГравця §f%player%§a перенесено на сервер §f%server%§a."
+  command_only_in_game: "&cЦю команду можна використовувати лише в грі."
+  transferring: "&aПерехід на сервер &e%server%&a..."
+  server_not_found: "&cСервер &e%server% &cне знайдено."
+  player_not_found: "&cГравця &e%player% &cне знайдено."
+  no_permission_others: "&cУ вас немає дозволу переносити інших гравців."
+  transferred_other: "&aГравця &e%player% &aперенесено на сервер &e%server%&a."
 
 item:
-  name: "§r§b§lВибір сервера"
-  lore: "§r§7Натисніть, щоб обрати сервер"
+  name: "&r&b&lВибір сервера"
+  lore: "&r&7Натисніть, щоб обрати сервер"
 
 forms:
-  title: "§lВибір сервера"
-  content: "§7Оберіть сервер, на який бажаєте перейти:"
+  title: "&lВибір сервера"
+  content: "&7Оберіть сервер, на який бажаєте перейти:"
 
 servers:
   survival-1:
     name: "Виживання"
-    subtitle: "§7Основний сервер виживання"
+    subtitle: "&7Основний сервер виживання"
   lobby-1:
     name: "Лобі"
-    subtitle: "§7Головне лобі"
+    subtitle: "&7Головне лобі"

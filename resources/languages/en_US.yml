@@ -1,24 +1,24 @@
 messages:
   command_description: "Open the server selector menu or transfer to a server"
-  command_only_in_game: "§cThis command can only be used in-game."
-  transferring: "§aTransferring to §f%server%§a..."
-  server_not_found: "§cServer §f%server%§c not found."
-  player_not_found: "§cPlayer §f%player%§c not found."
-  no_permission_others: "§cYou do not have permission to transfer other players."
-  transferred_other: "§aTransferred §f%player%§a to §f%server%§a."
+  command_only_in_game: "&cThis command can only be used in-game."
+  transferring: "&aTransferring to &e%server%&a..."
+  server_not_found: "&cServer &e%server% &cnot found."
+  player_not_found: "&cPlayer &e%player% &cnot found."
+  no_permission_others: "&cYou do not have permission to transfer other players."
+  transferred_other: "&aTransferred &e%player% &ato &e%server%&a."
 
 item:
-  name: "§r§b§lServer Selector"
-  lore: "§r§7Tap to choose a server"
+  name: "&r&b&lServer Selector"
+  lore: "&r&7Tap to choose a server"
 
 forms:
-  title: "§lServer Selector"
-  content: "§7Choose a server to transfer to:"
+  title: "&lServer Selector"
+  content: "&7Choose a server to transfer to:"
 
 servers:
   survival-1:
     name: "Survival"
-    subtitle: "§7Main survival server"
+    subtitle: "&7Main survival server"
   lobby-1:
     name: "Lobby"
-    subtitle: "§7Main lobby"
+    subtitle: "&7Main lobby"
