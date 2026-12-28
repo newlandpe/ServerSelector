@@ -24,8 +24,9 @@
 
 declare(strict_types=1);
 
-namespace Newlandpe\ServerSelector;
+namespace Newlandpe\ServerSelector\listener;
 
+use Newlandpe\ServerSelector\Main;
 use Newlandpe\XAuth\Domain\Event\PlayerAuthenticateEvent;
 use pocketmine\event\Listener;
 

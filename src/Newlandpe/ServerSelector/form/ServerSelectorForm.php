@@ -24,8 +24,9 @@
 
 declare(strict_types=1);
 
-namespace Newlandpe\ServerSelector;
+namespace Newlandpe\ServerSelector\form;
 
+use Newlandpe\ServerSelector\Main;
 use pocketmine\form\Form;
 use pocketmine\player\Player;
 

@@ -24,8 +24,9 @@
 
 declare(strict_types=1);
 
-namespace Newlandpe\ServerSelector;
+namespace Newlandpe\ServerSelector\listener;
 
+use Newlandpe\ServerSelector\Main;
 use pocketmine\event\inventory\InventoryTransactionEvent;
 use pocketmine\event\Listener;
 use pocketmine\event\player\PlayerDropItemEvent;
