@@ -5,4 +5,7 @@ branches:
 projects:
   ServerSelector:
     path: ""
+    libs:
+      - src: newlandpe/libLanguage/libLanguage
+        version: ^0.3.0
 ...
