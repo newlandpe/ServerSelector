@@ -11,6 +11,7 @@ A PocketMine-MP lobby plugin that gives players a hotbar selector item and an in
 - **Inventory Protection:** Optionally locks the selector item so players cannot drop or move it outside creative mode.
 - **XAuth v2 Integration:** When XAuth is installed, delays giving the selector item until `PlayerAuthenticateEvent` completes (and checks authentication status on respawn).
 - **`/servers` Command:** Provides `/servers [id|address]` (alias `/server`) to open the selection menu or transfer directly by server `id` or `address`.
+- **Localization:** Includes English and Ukrainian translations that follow the player's client language, with a configurable fallback.
 
 ## Dependencies
 
@@ -24,6 +25,12 @@ A PocketMine-MP lobby plugin that gives players a hotbar selector item and an in
 3. Configure `plugin_data/ServerSelector/config.yml` with your server list and item preferences.
 4. Restart your server.
 
+The required virion (`libLanguage`) is declared in `.poggit.yml` and included in the built PHAR.
+
+## Languages
+
+The plugin ships with `en_US` and `uk_UA`. Messages, item text, form text, and server names/subtitles follow the player's client language; `language` in `config.yml` sets the fallback. To add a language, create a file in `languages/` named after its locale.
+
 ## Configuration
 
 `plugin_data/ServerSelector/config.yml`:
@@ -31,35 +38,22 @@ A PocketMine-MP lobby plugin that gives players a hotbar selector item and an in
 ```yaml
 # ServerSelector Configuration
 
+# Fallback locale used when a player's client locale is unavailable.
+language: en_US
+
 item:
   id: "compass"
   slot: 4
-  name: "§r§b§lВибір сервера"
-  lore:
-    - "§r§7Натисніть, щоб обрати сервер"
   lock-inventory: true
 
-form:
-  title: "§lВибір сервера"
-  content: "§7Оберіть сервер, на який бажаєте перейти:"
-
-messages:
-  transferring: "§aПерехід на сервер §f{server}§a..."
-  command-only-in-game: "§cЦю команду можна використовувати лише в грі."
-  server-not-found: "§cСервер §f{server}§c не знайдено."
-  player-not-found: "§cГравця §f{player}§c не знайдено."
-  no-permission-others: "§cУ вас немає дозволу переносити інших гравців."
-  transferred-other: "§aГравця §f{player}§a перенесено на сервер §f{server}§a."
-
-# Optional "id" field can be set on each server for use with /servers <id|address>
+# Server entries for the selector form and /servers <id|address>.
+# name and subtitle are optional; otherwise taken from languages/*.yml (servers.<id|address>).
 servers:
-  - name: "Виживання"
-    subtitle: "§7Основний сервер виживання"
+  - id: "survival-1"
     address: "survival-1"
     port: 19132
     image: "textures/items/diamond_sword"
-  - name: "Лобі"
-    subtitle: "§7Головне лобі"
+  - id: "lobby-1"
     address: "lobby-1"
     port: 19132
     image: "textures/items/compass_item"
