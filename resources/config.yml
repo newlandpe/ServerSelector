@@ -15,7 +15,9 @@ form:
 messages:
   transferring: "§aПерехід на сервер §f{server}§a..."
   command-only-in-game: "§cЦю команду можна використовувати лише в грі."
+  server-not-found: "§cСервер §f{server}§c не знайдено."
 
+# Optional "id" field can be set on each server for use with /servers <id|address>
 servers:
   - name: "Виживання"
     subtitle: "§7Основний сервер виживання"
