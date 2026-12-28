@@ -47,6 +47,9 @@ messages:
   transferring: "§aПерехід на сервер §f{server}§a..."
   command-only-in-game: "§cЦю команду можна використовувати лише в грі."
   server-not-found: "§cСервер §f{server}§c не знайдено."
+  player-not-found: "§cГравця §f{player}§c не знайдено."
+  no-permission-others: "§cУ вас немає дозволу переносити інших гравців."
+  transferred-other: "§aГравця §f{player}§a перенесено на сервер §f{server}§a."
 
 # Optional "id" field can be set on each server for use with /servers <id|address>
 servers:
@@ -68,6 +71,7 @@ servers:
 | --- | --- | --- | --- | --- |
 | `/servers` | `/server` | `serverselector.command.servers` | `true` | Open the server selector form |
 | `/servers <id\|address>` | `/server <id\|address>` | `serverselector.command.servers` | `true` | Transfer directly to a configured server by `id` or `address` |
+| `/servers <id\|address> <player>` | `/server <id\|address> <player>` | `serverselector.command.servers.others` | `op` | Transfer another player to a configured server (works from console) |
 
 ## Contributing
 
