@@ -73,6 +73,10 @@ servers:
 | `/servers <id\|address>` | `/server <id\|address>` | `serverselector.command.servers` | `true` | Transfer directly to a configured server by `id` or `address` |
 | `/servers <id\|address> <player>` | `/server <id\|address> <player>` | `serverselector.command.servers.others` | `op` | Transfer another player to a configured server (works from console) |
 
+## Migration
+
+- [From 1.0.1](docs/migration/from-1.0.1.md)
+
 ## Contributing
 
 Contributions are welcome and appreciated! Here's how you can contribute:
