@@ -26,7 +26,7 @@ declare(strict_types=1);
 
 namespace Newlandpe\ServerSelector\server;
 
-use Newlandpe\Language\PluginTranslator;
+use Newlandpe\ServerSelector\i18n\PrefixedTranslator;
 use pocketmine\command\CommandSender;
 use pocketmine\player\Player;
 use pocketmine\utils\Config;
@@ -36,10 +36,10 @@ final class ServerList {
     /** @param list<Server> $servers */
     private function __construct(
         private readonly array $servers,
-        private readonly PluginTranslator $translator
+        private readonly PrefixedTranslator $translator
     ) {}
 
-    public static function fromConfig(Config $config, PluginTranslator $translator): self {
+    public static function fromConfig(Config $config, PrefixedTranslator $translator): self {
         $servers = [];
         $rawServers = $config->get('servers', []);
         if (is_array($rawServers)) {

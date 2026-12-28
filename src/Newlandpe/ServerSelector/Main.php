@@ -27,8 +27,10 @@ declare(strict_types=1);
 namespace Newlandpe\ServerSelector;
 
 use Newlandpe\Language\PluginTranslator;
+use Newlandpe\Language\TranslatorInterface;
 use Newlandpe\ServerSelector\command\ServersCommand;
 use Newlandpe\ServerSelector\form\ServerSelectorForm;
+use Newlandpe\ServerSelector\i18n\PrefixedTranslator;
 use Newlandpe\ServerSelector\listener\SelectorListener;
 use Newlandpe\ServerSelector\listener\XAuthListener;
 use Newlandpe\ServerSelector\server\Server;
@@ -46,18 +48,18 @@ final class Main extends PluginBase {
     public const NBT_TAG = 'ServerSelectorItem';
 
     private bool $xauthActive = false;
-    private PluginTranslator $translator;
+    private PrefixedTranslator $translator;
     private ServerList $servers;
 
     public function onEnable(): void {
         $this->saveDefaultConfig();
         $this->saveResource('languages/en_US.yml');
         $this->saveResource('languages/uk_UA.yml');
-        $this->translator = PluginTranslator::fromDirectory(
+        $this->translator = new PrefixedTranslator(PluginTranslator::fromDirectory(
             $this,
             $this->getDataFolder() . 'languages',
             defaultLocale: (string)$this->getConfig()->get('language', 'en_US')
-        );
+        ));
         $this->servers = ServerList::fromConfig($this->getConfig(), $this->translator);
 
         $this->getServer()->getCommandMap()->register('serverselector', new ServersCommand($this));
@@ -74,7 +76,7 @@ final class Main extends PluginBase {
         return !$this->xauthActive;
     }
 
-    public function getTranslator(): PluginTranslator {
+    public function getTranslator(): TranslatorInterface {
         return $this->translator;
     }
 
