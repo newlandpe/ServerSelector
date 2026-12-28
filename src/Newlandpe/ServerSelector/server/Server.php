@@ -30,10 +30,14 @@ final class Server {
 
     public function __construct(
         public readonly string $id,
-        public readonly string $name,
-        public readonly string $subtitle,
+        public readonly ?string $name,
+        public readonly ?string $subtitle,
         public readonly string $address,
         public readonly int $port,
         public readonly string $image
     ) {}
+
+    public function translationKey(): string {
+        return $this->id !== '' ? $this->id : $this->address;
+    }
 }

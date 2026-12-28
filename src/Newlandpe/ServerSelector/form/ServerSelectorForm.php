@@ -33,20 +33,25 @@ use pocketmine\player\Player;
 
 final class ServerSelectorForm implements Form {
 
-    /** @var list<Server> */
-    private array $servers;
+    /** @var list<array{server: Server, name: string, subtitle: string}> */
+    private array $entries = [];
 
     private string $title;
     private string $content;
 
-    public function __construct(private readonly Main $plugin) {
-        $rawTitle = $this->plugin->getConfig()->getNested('form.title', '§lВибір сервера');
-        $this->title = is_string($rawTitle) ? $rawTitle : '§lВибір сервера';
+    public function __construct(private readonly Main $plugin, Player $player) {
+        $translator = $this->plugin->getTranslator();
+        $this->title = $translator->translateFor($player, 'form.title');
+        $this->content = $translator->translateFor($player, 'form.content');
 
-        $rawContent = $this->plugin->getConfig()->getNested('form.content', '§7Оберіть сервер, на який бажаєте перейти:');
-        $this->content = is_string($rawContent) ? $rawContent : '§7Оберіть сервер, на який бажаєте перейти:';
-
-        $this->servers = $this->plugin->getServers()->all();
+        $serverList = $this->plugin->getServers();
+        foreach ($serverList->all() as $server) {
+            $this->entries[] = [
+                'server' => $server,
+                'name' => $serverList->getName($server, $player),
+                'subtitle' => $serverList->getSubtitle($server, $player),
+            ];
+        }
     }
 
     /**
@@ -54,15 +59,16 @@ final class ServerSelectorForm implements Form {
      */
     public function jsonSerialize(): array {
         $buttons = [];
-        foreach ($this->servers as $server) {
-            $text = $server->subtitle !== ''
-                ? $server->name . "\n" . $server->subtitle
-                : $server->name;
+        foreach ($this->entries as $entry) {
+            $text = $entry['subtitle'] !== ''
+                ? $entry['name'] . "\n" . $entry['subtitle']
+                : $entry['name'];
             $button = ['text' => $text];
-            if ($server->image !== '') {
+            $image = $entry['server']->image;
+            if ($image !== '') {
                 $button['image'] = [
-                    'type' => str_starts_with($server->image, 'http') ? 'url' : 'path',
-                    'data' => $server->image,
+                    'type' => str_starts_with($image, 'http') ? 'url' : 'path',
+                    'data' => $image,
                 ];
             }
             $buttons[] = $button;
@@ -77,10 +83,10 @@ final class ServerSelectorForm implements Form {
     }
 
     public function handleResponse(Player $player, mixed $data): void {
-        if (!is_int($data) || !isset($this->servers[$data])) {
+        if (!is_int($data) || !isset($this->entries[$data])) {
             return;
         }
 
-        $this->plugin->transferToServer($player, $this->servers[$data]);
+        $this->plugin->transferToServer($player, $this->entries[$data]['server']);
     }
 }

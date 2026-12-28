@@ -26,6 +26,7 @@ declare(strict_types=1);
 
 namespace Newlandpe\ServerSelector;
 
+use Newlandpe\Language\PluginTranslator;
 use Newlandpe\ServerSelector\command\ServersCommand;
 use Newlandpe\ServerSelector\form\ServerSelectorForm;
 use Newlandpe\ServerSelector\listener\SelectorListener;
@@ -45,11 +46,19 @@ final class Main extends PluginBase {
     public const NBT_TAG = 'ServerSelectorItem';
 
     private bool $xauthActive = false;
+    private PluginTranslator $translator;
     private ServerList $servers;
 
     public function onEnable(): void {
         $this->saveDefaultConfig();
-        $this->servers = ServerList::fromConfig($this->getConfig());
+        $this->saveResource('languages/en_US.yml');
+        $this->saveResource('languages/uk_UA.yml');
+        $this->translator = PluginTranslator::fromDirectory(
+            $this,
+            $this->getDataFolder() . 'languages',
+            defaultLocale: (string)$this->getConfig()->get('language', 'en_US')
+        );
+        $this->servers = ServerList::fromConfig($this->getConfig(), $this->translator);
 
         $this->getServer()->getCommandMap()->register('serverselector', new ServersCommand($this));
         $this->getServer()->getPluginManager()->registerEvents(new SelectorListener($this), $this);
@@ -63,6 +72,10 @@ final class Main extends PluginBase {
 
     public function shouldGiveOnJoin(): bool {
         return !$this->xauthActive;
+    }
+
+    public function getTranslator(): PluginTranslator {
+        return $this->translator;
     }
 
     public function getServers(): ServerList {
@@ -84,8 +97,9 @@ final class Main extends PluginBase {
         if (!$player->isOnline() || !$this->isAuthenticated($player)) {
             return false;
         }
-        $template = $this->getMessage('transferring', '§aПерехід на сервер §f{server}§a...');
-        $player->sendMessage(str_replace('{server}', $server->name, $template));
+        $player->sendMessage($this->translator->translateFor($player, 'messages.transferring', [
+            'server' => $this->servers->getName($server, $player),
+        ]));
         $player->transfer($server->address, $server->port);
         return true;
     }
@@ -94,26 +108,16 @@ final class Main extends PluginBase {
         return (bool)$this->getConfig()->getNested('item.lock-inventory', true);
     }
 
-    public function createSelectorItem(): Item {
+    public function createSelectorItem(Player $player): Item {
         $rawId = $this->getConfig()->getNested('item.id', 'compass');
         $item = is_string($rawId) ? StringToItemParser::getInstance()->parse($rawId) : null;
         if ($item === null) {
             $item = VanillaItems::COMPASS();
         }
 
-        $rawName = $this->getConfig()->getNested('item.name', '§r§b§lВибір сервера');
-        $item->setCustomName(is_string($rawName) ? $rawName : '§r§b§lВибір сервера');
-
-        $rawLore = $this->getConfig()->getNested('item.lore', []);
-        if (is_array($rawLore)) {
-            $lore = [];
-            foreach ($rawLore as $line) {
-                if (is_string($line)) {
-                    $lore[] = $line;
-                }
-            }
-            $item->setLore($lore);
-        }
+        $item->setCustomName($this->translator->translateFor($player, 'item.name'));
+        $lore = $this->translator->translateFor($player, 'item.lore');
+        $item->setLore($lore !== '' ? explode("\n", $lore) : []);
 
         $item->getNamedTag()->setByte(self::NBT_TAG, 1);
         return $item;
@@ -140,18 +144,13 @@ final class Main extends PluginBase {
             $targetSlot = 4;
         }
 
-        $inventory->setItem($targetSlot, $this->createSelectorItem());
+        $inventory->setItem($targetSlot, $this->createSelectorItem($player));
     }
 
     public function openSelectorForm(Player $player): void {
         if (!$player->isOnline()) {
             return;
         }
-        $player->sendForm(new ServerSelectorForm($this));
-    }
-
-    public function getMessage(string $key, string $default): string {
-        $value = $this->getConfig()->getNested('messages.' . $key, $default);
-        return is_string($value) ? $value : $default;
+        $player->sendForm(new ServerSelectorForm($this, $player));
     }
 }

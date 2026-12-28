@@ -26,14 +26,20 @@ declare(strict_types=1);
 
 namespace Newlandpe\ServerSelector\server;
 
+use Newlandpe\Language\PluginTranslator;
+use pocketmine\command\CommandSender;
+use pocketmine\player\Player;
 use pocketmine\utils\Config;
 
 final class ServerList {
 
     /** @param list<Server> $servers */
-    private function __construct(private readonly array $servers) {}
+    private function __construct(
+        private readonly array $servers,
+        private readonly PluginTranslator $translator
+    ) {}
 
-    public static function fromConfig(Config $config): self {
+    public static function fromConfig(Config $config, PluginTranslator $translator): self {
         $servers = [];
         $rawServers = $config->get('servers', []);
         if (is_array($rawServers)) {
@@ -41,13 +47,13 @@ final class ServerList {
                 if (!is_array($entry)) {
                     continue;
                 }
-                $name = $entry['name'] ?? null;
                 $address = $entry['address'] ?? null;
-                if (!is_string($name) || !is_string($address) || $address === '') {
+                if (!is_string($address) || $address === '') {
                     continue;
                 }
                 $id = is_string($entry['id'] ?? null) ? trim($entry['id']) : '';
-                $subtitle = is_string($entry['subtitle'] ?? null) ? $entry['subtitle'] : '';
+                $name = is_string($entry['name'] ?? null) ? $entry['name'] : null;
+                $subtitle = is_string($entry['subtitle'] ?? null) ? $entry['subtitle'] : null;
                 $rawPort = $entry['port'] ?? 19132;
                 $port = is_int($rawPort) ? $rawPort : (is_numeric($rawPort) ? (int)$rawPort : 19132);
                 $image = is_string($entry['image'] ?? null) ? $entry['image'] : '';
@@ -62,12 +68,37 @@ final class ServerList {
                 );
             }
         }
-        return new self($servers);
+        return new self($servers, $translator);
     }
 
     /** @return list<Server> */
     public function all(): array {
         return $this->servers;
+    }
+
+    public function getName(Server $server, CommandSender $viewer): string {
+        return $this->getText($server, 'name', $viewer);
+    }
+
+    public function getSubtitle(Server $server, CommandSender $viewer): string {
+        return $this->getText($server, 'subtitle', $viewer);
+    }
+
+    private function getText(Server $server, string $field, CommandSender $viewer): string {
+        $fixed = $field === 'name' ? $server->name : $server->subtitle;
+        if ($fixed !== null) {
+            return $fixed;
+        }
+        $key = 'servers.' . $server->translationKey() . '.' . $field;
+        $locales = $viewer instanceof Player
+            ? [$viewer->getLocale(), $this->translator->getDefaultLocale()]
+            : [$this->translator->getDefaultLocale()];
+        foreach ($locales as $locale) {
+            if ($this->translator->hasTranslation($locale, $key)) {
+                return $this->translator->translate($locale, $key);
+            }
+        }
+        return $field === 'name' ? $server->translationKey() : '';
     }
 
     public function find(string $query): ?Server {

@@ -38,7 +38,13 @@ final class ServersCommand extends Command implements PluginOwned {
     private const PERMISSION_OTHERS = 'serverselector.command.servers.others';
 
     public function __construct(private readonly Main $plugin) {
-        parent::__construct('servers', 'Open the server selector menu or transfer to a server', '/servers [id|address] [player]', ['server']);
+        $translator = $plugin->getTranslator();
+        parent::__construct(
+            'servers',
+            $translator->translate($translator->getDefaultLocale(), 'messages.command_description'),
+            '/servers [id|address] [player]',
+            ['server']
+        );
         $this->setPermission('serverselector.command.servers');
     }
 
@@ -46,9 +52,10 @@ final class ServersCommand extends Command implements PluginOwned {
         if (!$this->testPermission($sender)) {
             return true;
         }
+        $translator = $this->plugin->getTranslator();
         if (!isset($args[0])) {
             if (!$sender instanceof Player) {
-                $sender->sendMessage($this->plugin->getMessage('command-only-in-game', '§cЦю команду можна використовувати лише в грі.'));
+                $sender->sendMessage($translator->translateFor($sender, 'messages.command_only_in_game'));
                 return true;
             }
             $this->plugin->openSelectorForm($sender);
@@ -57,36 +64,35 @@ final class ServersCommand extends Command implements PluginOwned {
         $query = $args[0];
         if (isset($args[1])) {
             if (!$sender->hasPermission(self::PERMISSION_OTHERS)) {
-                $sender->sendMessage($this->plugin->getMessage('no-permission-others', '§cУ вас немає дозволу переносити інших гравців.'));
+                $sender->sendMessage($translator->translateFor($sender, 'messages.no_permission_others'));
                 return true;
             }
             $server = $this->plugin->getServers()->find($query);
             if ($server === null) {
-                $template = $this->plugin->getMessage('server-not-found', '§cСервер §f{server}§c не знайдено.');
-                $sender->sendMessage(str_replace('{server}', $query, $template));
+                $sender->sendMessage($translator->translateFor($sender, 'messages.server_not_found', ['server' => $query]));
                 return true;
             }
             $playerName = trim(implode(' ', array_slice($args, 1)));
             $target = $this->plugin->getServer()->getPlayerExact($playerName);
             if ($target === null) {
-                $template = $this->plugin->getMessage('player-not-found', '§cГравця §f{player}§c не знайдено.');
-                $sender->sendMessage(str_replace('{player}', $playerName, $template));
+                $sender->sendMessage($translator->translateFor($sender, 'messages.player_not_found', ['player' => $playerName]));
                 return true;
             }
             if ($this->plugin->transferToServer($target, $server) && $sender !== $target) {
-                $template = $this->plugin->getMessage('transferred-other', '§aГравця §f{player}§a перенесено на сервер §f{server}§a.');
-                $sender->sendMessage(str_replace(['{player}', '{server}'], [$target->getName(), $server->name], $template));
+                $sender->sendMessage($translator->translateFor($sender, 'messages.transferred_other', [
+                    'player' => $target->getName(),
+                    'server' => $this->plugin->getServers()->getName($server, $sender),
+                ]));
             }
             return true;
         }
         if (!$sender instanceof Player) {
-            $sender->sendMessage($this->plugin->getMessage('command-only-in-game', '§cЦю команду можна використовувати лише в грі.'));
+            $sender->sendMessage($translator->translateFor($sender, 'messages.command_only_in_game'));
             return true;
         }
         $server = $this->plugin->getServers()->find($query);
         if ($server === null) {
-            $template = $this->plugin->getMessage('server-not-found', '§cСервер §f{server}§c не знайдено.');
-            $sender->sendMessage(str_replace('{server}', $query, $template));
+            $sender->sendMessage($translator->translateFor($sender, 'messages.server_not_found', ['server' => $query]));
             return true;
         }
         $this->plugin->transferToServer($sender, $server);
