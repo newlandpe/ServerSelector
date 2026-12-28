@@ -10,7 +10,7 @@ A PocketMine-MP lobby plugin that gives players a hotbar selector item and an in
 - **Interactive Server Form:** Opens a SimpleForm menu displaying configured servers with optional subtitles and texture/URL button icons.
 - **Inventory Protection:** Optionally locks the selector item so players cannot drop or move it outside creative mode.
 - **XAuth v2 Integration:** When XAuth is installed, delays giving the selector item until `PlayerAuthenticateEvent` completes (and checks authentication status on respawn).
-- **`/servers` Command:** Provides `/servers` (alias `/server`) to open the selection menu directly.
+- **`/servers` Command:** Provides `/servers [id|address]` (alias `/server`) to open the selection menu or transfer directly by server `id` or `address`.
 
 ## Dependencies
 
@@ -46,7 +46,9 @@ form:
 messages:
   transferring: "§aПерехід на сервер §f{server}§a..."
   command-only-in-game: "§cЦю команду можна використовувати лише в грі."
+  server-not-found: "§cСервер §f{server}§c не знайдено."
 
+# Optional "id" field can be set on each server for use with /servers <id|address>
 servers:
   - name: "Виживання"
     subtitle: "§7Основний сервер виживання"
@@ -65,6 +67,7 @@ servers:
 | Command | Aliases | Permission | Default | Description |
 | --- | --- | --- | --- | --- |
 | `/servers` | `/server` | `serverselector.command.servers` | `true` | Open the server selector form |
+| `/servers <id\|address>` | `/server <id\|address>` | `serverselector.command.servers` | `true` | Transfer directly to a configured server by `id` or `address` |
 
 ## Contributing
 
