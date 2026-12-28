@@ -41,8 +41,8 @@ final class ServerSelectorForm implements Form {
 
     public function __construct(private readonly Main $plugin, Player $player) {
         $translator = $this->plugin->getTranslator();
-        $this->title = $translator->translateFor($player, 'form.title');
-        $this->content = $translator->translateFor($player, 'form.content');
+        $this->title = $translator->translateFor($player, 'forms.title');
+        $this->content = $translator->translateFor($player, 'forms.content');
 
         $serverList = $this->plugin->getServers();
         foreach ($serverList->all() as $server) {

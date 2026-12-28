@@ -11,7 +11,7 @@ item:
   name: "§r§b§lServer Selector"
   lore: "§r§7Tap to choose a server"
 
-form:
+forms:
   title: "§lServer Selector"
   content: "§7Choose a server to transfer to:"
 
