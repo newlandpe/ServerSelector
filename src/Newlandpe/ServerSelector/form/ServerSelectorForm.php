@@ -27,13 +27,14 @@ declare(strict_types=1);
 namespace Newlandpe\ServerSelector\form;
 
 use Newlandpe\ServerSelector\Main;
+use Newlandpe\ServerSelector\server\Server;
 use pocketmine\form\Form;
 use pocketmine\player\Player;
 
 final class ServerSelectorForm implements Form {
 
-    /** @var list<array{name: string, subtitle: string, address: string, port: int, image: string}> */
-    private array $servers = [];
+    /** @var list<Server> */
+    private array $servers;
 
     private string $title;
     private string $content;
@@ -45,30 +46,7 @@ final class ServerSelectorForm implements Form {
         $rawContent = $this->plugin->getConfig()->getNested('form.content', '§7Оберіть сервер, на який бажаєте перейти:');
         $this->content = is_string($rawContent) ? $rawContent : '§7Оберіть сервер, на який бажаєте перейти:';
 
-        $rawServers = $this->plugin->getConfig()->get('servers', []);
-        if (is_array($rawServers)) {
-            foreach ($rawServers as $entry) {
-                if (!is_array($entry)) {
-                    continue;
-                }
-                $name = $entry['name'] ?? null;
-                $address = $entry['address'] ?? null;
-                if (!is_string($name) || !is_string($address) || $address === '') {
-                    continue;
-                }
-                $subtitle = is_string($entry['subtitle'] ?? null) ? $entry['subtitle'] : '';
-                $port = is_int($entry['port'] ?? null) ? $entry['port'] : (int)($entry['port'] ?? 19132);
-                $image = is_string($entry['image'] ?? null) ? $entry['image'] : '';
-
-                $this->servers[] = [
-                    'name' => $name,
-                    'subtitle' => $subtitle,
-                    'address' => $address,
-                    'port' => $port > 0 ? $port : 19132,
-                    'image' => $image,
-                ];
-            }
-        }
+        $this->servers = $this->plugin->getServers()->all();
     }
 
     /**
@@ -77,14 +55,14 @@ final class ServerSelectorForm implements Form {
     public function jsonSerialize(): array {
         $buttons = [];
         foreach ($this->servers as $server) {
-            $text = $server['subtitle'] !== ''
-                ? $server['name'] . "\n" . $server['subtitle']
-                : $server['name'];
+            $text = $server->subtitle !== ''
+                ? $server->name . "\n" . $server->subtitle
+                : $server->name;
             $button = ['text' => $text];
-            if ($server['image'] !== '') {
+            if ($server->image !== '') {
                 $button['image'] = [
-                    'type' => str_starts_with($server['image'], 'http') ? 'url' : 'path',
-                    'data' => $server['image'],
+                    'type' => str_starts_with($server->image, 'http') ? 'url' : 'path',
+                    'data' => $server->image,
                 ];
             }
             $buttons[] = $button;
@@ -103,9 +81,6 @@ final class ServerSelectorForm implements Form {
             return;
         }
 
-        $server = $this->servers[$data];
-        $template = $this->plugin->getMessage('transferring', '§aПерехід на сервер §f{server}§a...');
-        $player->sendMessage(str_replace('{server}', $server['name'], $template));
-        $player->transfer($server['address'], $server['port']);
+        $this->plugin->transferToServer($player, $this->servers[$data]);
     }
 }

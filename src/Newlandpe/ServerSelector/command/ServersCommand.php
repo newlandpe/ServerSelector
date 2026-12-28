@@ -36,7 +36,7 @@ use pocketmine\plugin\PluginOwned;
 final class ServersCommand extends Command implements PluginOwned {
 
     public function __construct(private readonly Main $plugin) {
-        parent::__construct('servers', 'Open the server selector menu', '/servers', ['server']);
+        parent::__construct('servers', 'Open the server selector menu or transfer to a server', '/servers [id|address]', ['server']);
         $this->setPermission('serverselector.command.servers');
     }
 
@@ -48,7 +48,18 @@ final class ServersCommand extends Command implements PluginOwned {
             $sender->sendMessage($this->plugin->getMessage('command-only-in-game', '§cЦю команду можна використовувати лише в грі.'));
             return true;
         }
-        $this->plugin->openSelectorForm($sender);
+        if (!isset($args[0])) {
+            $this->plugin->openSelectorForm($sender);
+            return true;
+        }
+        $query = $args[0];
+        $server = $this->plugin->getServers()->find($query);
+        if ($server === null) {
+            $template = $this->plugin->getMessage('server-not-found', '§cСервер §f{server}§c не знайдено.');
+            $sender->sendMessage(str_replace('{server}', $query, $template));
+            return true;
+        }
+        $this->plugin->transferToServer($sender, $server);
         return true;
     }
 

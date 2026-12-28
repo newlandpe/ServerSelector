@@ -30,6 +30,8 @@ use Newlandpe\ServerSelector\command\ServersCommand;
 use Newlandpe\ServerSelector\form\ServerSelectorForm;
 use Newlandpe\ServerSelector\listener\SelectorListener;
 use Newlandpe\ServerSelector\listener\XAuthListener;
+use Newlandpe\ServerSelector\server\Server;
+use Newlandpe\ServerSelector\server\ServerList;
 use Newlandpe\XAuth\Domain\Event\PlayerAuthenticateEvent;
 use Newlandpe\XAuth\Main as XAuthMain;
 use pocketmine\item\Item;
@@ -43,9 +45,11 @@ final class Main extends PluginBase {
     public const NBT_TAG = 'ServerSelectorItem';
 
     private bool $xauthActive = false;
+    private ServerList $servers;
 
     public function onEnable(): void {
         $this->saveDefaultConfig();
+        $this->servers = ServerList::fromConfig($this->getConfig());
 
         $this->getServer()->getCommandMap()->register('serverselector', new ServersCommand($this));
         $this->getServer()->getPluginManager()->registerEvents(new SelectorListener($this), $this);
@@ -61,11 +65,28 @@ final class Main extends PluginBase {
         return !$this->xauthActive;
     }
 
-    public function canGiveOnRespawn(Player $player): bool {
+    public function getServers(): ServerList {
+        return $this->servers;
+    }
+
+    public function isAuthenticated(Player $player): bool {
         if (!$this->xauthActive) {
             return true;
         }
         return XAuthMain::getInstance()?->getApi()?->isAuthenticated($player) ?? false;
+    }
+
+    public function canGiveOnRespawn(Player $player): bool {
+        return $this->isAuthenticated($player);
+    }
+
+    public function transferToServer(Player $player, Server $server): void {
+        if (!$player->isOnline() || !$this->isAuthenticated($player)) {
+            return;
+        }
+        $template = $this->getMessage('transferring', '§aПерехід на сервер §f{server}§a...');
+        $player->sendMessage(str_replace('{server}', $server->name, $template));
+        $player->transfer($server->address, $server->port);
     }
 
     public function isInventoryLocked(): bool {
