@@ -1,6 +1,4 @@
-<img src=".github/logo.png" align="right" width="128" alt="ServerSelector logo">
-
-# ServerSelector
+# <img src=".github/logo.png" align="right" width="128" alt="ServerSelector logo">ServerSelector
 
 [![Build](https://github.com/newlandpe/ServerSelector/actions/workflows/build.yml/badge.svg)](https://github.com/newlandpe/ServerSelector/actions/workflows/build.yml)
 
