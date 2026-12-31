@@ -29,7 +29,7 @@ The required virion (`libLanguage`) is declared in `.poggit.yml` and included in
 
 ## Form Button Icons
 
-Each server entry's `icon` value accepts a resource-pack texture path, an HTTP(S) image URL, or `""` for no icon. The shipped defaults use the shared [`NewLand Plugin Icons`](https://github.com/newlandpe/newland-rp/tree/plugin-icons) resource pack; add it to the server's resource stack for clients to see the icons. Existing configs using the older `image` key continue to work.
+Each server entry's `icon` value accepts a resource-pack texture path, an HTTP(S) image URL, or `""` for no icon. The shipped defaults use the shared [`NewLand Plugin Icons`](https://github.com/newlandpe/plugin-icons-rp) resource pack; add it to the server's resource stack for clients to see the icons. Existing configs using the older `image` key continue to work.
 
 ## Languages
 
