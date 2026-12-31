@@ -64,12 +64,9 @@ final class ServerSelectorForm implements Form {
                 ? $entry['name'] . "\n" . $entry['subtitle']
                 : $entry['name'];
             $button = ['text' => $text];
-            $image = $entry['server']->image;
-            if ($image !== '') {
-                $button['image'] = [
-                    'type' => str_starts_with($image, 'http') ? 'url' : 'path',
-                    'data' => $image,
-                ];
+            $image = ButtonIcon::fromString($entry['server']->image)->toFormImage();
+            if ($image !== null) {
+                $button['image'] = $image;
             }
             $buttons[] = $button;
         }
