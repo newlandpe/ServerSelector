@@ -56,7 +56,9 @@ final class ServerList {
                 $subtitle = is_string($entry['subtitle'] ?? null) ? $entry['subtitle'] : null;
                 $rawPort = $entry['port'] ?? 19132;
                 $port = is_int($rawPort) ? $rawPort : (is_numeric($rawPort) ? (int)$rawPort : 19132);
-                $image = is_string($entry['image'] ?? null) ? $entry['image'] : '';
+                // Keep accepting the old `image` key for existing configs.
+                $rawIcon = array_key_exists('icon', $entry) ? $entry['icon'] : ($entry['image'] ?? null);
+                $image = is_string($rawIcon) ? $rawIcon : '';
 
                 $servers[] = new Server(
                     $id,
