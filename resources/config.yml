@@ -10,12 +10,14 @@ item:
 
 # Server entries for the selector form and /servers <id|address>.
 # name and subtitle are optional; otherwise taken from languages/*.yml (servers.<id|address>).
+# icon is a resource-pack texture path, an HTTP(S) URL, or "" for no icon.
+# Install the NewLand Plugin Icons resource pack to use these default paths.
 servers:
   - id: "survival-1"
     address: "survival-1"
     port: 19132
-    image: "textures/items/diamond_sword"
+    icon: "textures/newland/icons/sword"
   - id: "lobby-1"
     address: "lobby-1"
     port: 19132
-    image: "textures/items/compass_item"
+    icon: "textures/newland/icons/server"
