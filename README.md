@@ -27,6 +27,10 @@ Install ServerSelector on your PocketMine-MP server by following these steps:
 
 The required virion (`libLanguage`) is declared in `.poggit.yml` and included in the built PHAR.
 
+## Form Button Icons
+
+Each server entry's `icon` value accepts a resource-pack texture path, an HTTP(S) image URL, or `""` for no icon. The shipped defaults use the shared [`NewLand Plugin Icons`](https://github.com/newlandpe/newland-rp/tree/plugin-icons) resource pack; add it to the server's resource stack for clients to see the icons. Existing configs using the older `image` key continue to work.
+
 ## Languages
 
 The plugin ships with `en_US` and `uk_UA`. Messages, item text, form text, and server names/subtitles follow the player's client language; `language` in `config.yml` sets the fallback. To add a language, create a file in `languages/` named after its locale.
@@ -48,15 +52,16 @@ item:
 
 # Server entries for the selector form and /servers <id|address>.
 # name and subtitle are optional; otherwise taken from languages/*.yml (servers.<id|address>).
+# icon is a resource-pack texture path, an HTTP(S) URL, or "" for no icon.
 servers:
   - id: "survival-1"
     address: "survival-1"
     port: 19132
-    image: "textures/items/diamond_sword"
+    icon: "textures/newland/icons/sword"
   - id: "lobby-1"
     address: "lobby-1"
     port: 19132
-    image: "textures/items/compass_item"
+    icon: "textures/newland/icons/server"
 ```
 
 ## Commands & Permissions
